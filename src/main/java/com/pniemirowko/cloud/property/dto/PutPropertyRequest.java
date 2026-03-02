@@ -10,6 +10,5 @@ public class PutPropertyRequest {
     String title;
     String description;
     Integer fixedPrice;
-    String ownerId;
     AddressDto address;
 }

@@ -11,5 +11,5 @@ public class GetPropertyDetailsResponse {
     private String description;
     private Integer fixedPrice;
     private Boolean owner;
-    private AddressDto addressDto;
+    private AddressDto address;
 }

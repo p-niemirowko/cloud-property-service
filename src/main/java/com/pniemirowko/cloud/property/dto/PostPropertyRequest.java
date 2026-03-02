@@ -12,6 +12,5 @@ public class PostPropertyRequest {
     String title;
     String description;
     Integer fixedPrice;
-    String ownerId;
     AddressDto address;
 }

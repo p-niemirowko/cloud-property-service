@@ -11,16 +11,17 @@ public interface PropertyMapper {
 
     @Mapping(target = "owner",
             expression = "java(source.getOwnerId().equals(userId))")
-    GetPropertyDetailsResponse mapToGetDetailsResponse(PropertyEntity source, Long userId);
-
-    PropertyEntity mapToEntity(@Valid PostPropertyRequest request, Long ownerId);
-
-    void updateEntityFromDto(PutPropertyRequest source,
-                             @MappingTarget PropertyEntity entity);
+    GetPropertyDetailsResponse mapToGetDetailsResponse(PropertyEntity source, String userId);
 
     Address mapToAddress(AddressDto dto);
 
     AddressDto mapToAddressDto(Address address);
+
+    @Mapping(target = "ownerId", source = "ownerId")
+    PropertyEntity mapToEntity(@Valid PostPropertyRequest request, String ownerId);
+
+    void updateEntityFromDto(PutPropertyRequest source,
+                             @MappingTarget PropertyEntity entity);
 
     PostPropertyResponse mapToPostResponse(PropertyEntity entity);
 

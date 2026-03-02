@@ -3,8 +3,6 @@ package com.pniemirowko.cloud.property.dto;
 import lombok.Builder;
 import lombok.Data;
 
-import java.util.UUID;
-
 @Data
 @Builder
 public class PostPropertyResponse {
@@ -14,5 +12,5 @@ public class PostPropertyResponse {
     String description;
     Integer fixedPrice;
     String ownerId;
-    AddressDto addressDto;
+    AddressDto address;
 }
