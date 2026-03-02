@@ -22,20 +22,20 @@ public class PropertyService {
     private final PropertyMapper propertyMapper;
 
     @Transactional(readOnly = true)
-    public Optional<GetPropertyDetailsResponse> getPropertyDetails(String propertyId, Long userId) {
+    public Optional<GetPropertyDetailsResponse> getPropertyDetails(String propertyId, String userId) {
         return propertyRepository.findById(UUID.fromString(propertyId))
                 .map(property -> propertyMapper.mapToGetDetailsResponse(property, userId));
     }
 
     // todo check if user is owner (only owner can add property)
     @Transactional
-    public PostPropertyResponse createProperty(@Valid PostPropertyRequest request, Long userId) {
+    public PostPropertyResponse createProperty(@Valid PostPropertyRequest request, String userId) {
         PropertyEntity entity = propertyMapper.mapToEntity(request, userId);
         propertyRepository.save(entity);
         return propertyMapper.mapToPostResponse(entity);
     }
 
-    @PreAuthorize(value = "@propertySecurityValidator.isOwner(propertyId, authentication)")
+    @PreAuthorize(value = "@propertySecurityValidator.isOwner(#propertyId, authentication)")
     @Transactional
     public PutPropertyResponse updateProperty(String propertyId, PutPropertyRequest request) {
         PropertyEntity entity = propertyRepository.findById(UUID.fromString(propertyId))
@@ -47,9 +47,10 @@ public class PropertyService {
         return propertyMapper.mapToPutResponse(entity);
     }
 
+    @PreAuthorize(value = "@propertySecurityValidator.isOwner(#userId, authentication)")
     @Transactional
-    public void deleteProperty(String id) {
-        propertyRepository.deleteById(UUID.fromString(id));
+    public void deleteProperty(String propertyId, String userId) {
+        propertyRepository.deleteById(UUID.fromString(propertyId));
     }
 
     // todo add pagination

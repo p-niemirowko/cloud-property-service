@@ -9,4 +9,20 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8080
+          issuer-uri: http://gateway:8080
+
+  datasource:
+    hikari:
+      initializationFailTimeout: 60000
+    url: jdbc:postgresql://localhost:5432/properties
+    username: property
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
